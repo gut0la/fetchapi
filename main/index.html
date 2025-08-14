@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Dados do Puppeteer</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .button-group {
+            margin-bottom: 20px;
+        }
+        button {
+            margin: 5px;
+            padding: 12px 25px;
+            font-size: 1em;
+            color: #fff;
+            background: #3498db;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        pre {
+            white-space: pre-wrap;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            max-height: 60vh;
+            overflow: auto;
+            font-size: 0.9em;
+            color: #34495e;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        .loading {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            button {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Dados do Puppeteer</h1>
+    <div class="button-group">
+        <button id="btnEpis">Buscar EPIs</button>
+        <button id="btnNrs">Buscar NRs</button>
+        <button id="btnKpis">Buscar KPIs</button>
+    </div>
+    <pre id="output"></pre>
+</div>
+
+<script>
+    async function fetchAndShow(endpoint) {
+        const output = document.getElementById('output');
+        output.classList.add('loading');
+        output.textContent = 'Carregando...';
+        try {
+            const res = await fetch(`http://localhost:3000/api/${endpoint}`);
+            const json = await res.json();
+            output.textContent = JSON.stringify(json, null, 2);
+            output.classList.remove('loading');
+        } catch (e) {
+            output.textContent = 'Erro ao buscar dados: ' + e.message;
+            output.classList.remove('loading');
+        }
+    }
+
+    document.getElementById('btnEpis').onclick = () => fetchAndShow('epis');
+    document.getElementById('btnNrs').onclick = () => fetchAndShow('nrs');
+    document.getElementById('btnKpis').onclick = () => fetchAndShow('kpis');
+</script>
+</body>
+</html>

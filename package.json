@@ -1,0 +1,34 @@
+{
+  "name": "express-api",
+  "version": "1.0.0",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc && copyfiles index.html dist/main/",
+    "start": "npm run build && electron .",
+    "dev:show": "cross-env PUPPETEER_HEADLESS=false concurrently \"npm run build && ts-node automation/server.ts\" \"electron .\"",
+    "dev:headless": "cross-env PUPPETEER_HEADLESS=true ts-node automation/server.ts"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "electron": "^37.2.6",
+    "express": "^5.1.0",
+    "pg": "^8.16.3",
+    "puppeteer": "^24.16.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/electron": "^1.4.38",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.2.0",
+    "@types/pg": "^8.15.5",
+    "concurrently": "^8.2.2",
+    "copyfiles": "^2.4.1",
+    "cross-env": "^7.0.3",
+    "source-map-support": "^0.5.21",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.9.2"
+  }
+}
